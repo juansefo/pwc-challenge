@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: pwc-challenge
+  webflux:
+    base-path: /
+
+server:
+  port: 8081
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.pwc: DEBUG

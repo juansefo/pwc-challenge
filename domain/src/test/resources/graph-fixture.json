@@ -1,0 +1,14 @@
+[
+  { "cca3": "CZE", "borders": ["AUT", "DEU", "POL", "SVK"] },
+  { "cca3": "AUT", "borders": ["CZE", "DEU", "HUN", "ITA", "SVK", "CHE"] },
+  { "cca3": "ITA", "borders": ["AUT", "CHE", "SMR"] },
+  { "cca3": "DEU", "borders": ["AUT", "CZE", "FRA", "POL", "CHE"] },
+  { "cca3": "POL", "borders": ["CZE", "DEU", "SVK"] },
+  { "cca3": "SVK", "borders": ["AUT", "CZE", "HUN", "POL"] },
+  { "cca3": "HUN", "borders": ["AUT", "SVK"] },
+  { "cca3": "CHE", "borders": ["AUT", "DEU", "FRA", "ITA"] },
+  { "cca3": "FRA", "borders": ["CHE", "DEU", "ITA"] },
+  { "cca3": "SMR", "borders": ["ITA"] },
+  { "cca3": "AUS", "borders": [] },
+  { "cca3": "JPN", "borders": [] }
+]

@@ -9,7 +9,7 @@ build/
 # IDE — IntelliJ IDEA
 .idea/
 *.iml
-out/
+/out/
 
 # IDE — Eclipse
 .classpath

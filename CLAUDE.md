@@ -113,21 +113,32 @@ alias(libs.plugins.spring.boot)       // plugin
 com.pwc
 ├── Application.java                          ← infra, Spring Boot entry point
 ├── domain
-│   ├── exception/DomainException.java
-│   ├── model/Item.java
+│   ├── exception/
+│   │   ├── DomainException.java
+│   │   ├── CountryNotFoundException.java
+│   │   └── NoLandRouteException.java
+│   ├── model/
+│   │   ├── CountryCode.java                  ← VO: cca3 string, self-validates, normalises to uppercase
+│   │   ├── CountryGraph.java                 ← domain model: adjacency map + BFS findRoute()
+│   │   └── Route.java                        ← VO: immutable ordered list of CountryCode
 │   └── port/
-│       ├── in/ItemUseCase.java
-│       └── out/ItemRepository.java
+│       ├── in/RoutingUseCase.java
+│       └── out/CountryGateway.java
 ├── application
-│   └── service/ItemService.java
+│   └── service/RoutingService.java
 └── infra
     ├── adapter/
     │   ├── in/web/
-    │   │   ├── dto/ItemRequest.java
-    │   │   ├── dto/ItemResponse.java
-    │   │   ├── ItemController.java
+    │   │   ├── dto/RouteResponse.java
+    │   │   ├── RoutingController.java
     │   │   └── GlobalExceptionHandler.java
-    │   └── out/persistence/
-    │       └── InMemoryItemRepository.java
+    │   └── out/http/
+    │       ├── CountryApiDto.java
+    │       └── CountryHttpAdapter.java
     └── config/BeanConfig.java
 ```
+
+## Business Context
+
+See [.context/countries-api.md](.context/countries-api.md) for the full field catalogue
+of the countries data source, routing constraints, and candidate future features.
