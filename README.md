@@ -144,6 +144,63 @@ curl http://localhost:8081/routing/XXX/ITA
 
 ---
 
+## AI-Assisted Development
+
+This project was built with [Claude Code](https://claude.ai/code) as an active development partner. Three files define how the AI understands and contributes to the codebase.
+
+### `CLAUDE.md` — Project Instructions
+
+`CLAUDE.md` lives at the repository root and is the first file Claude reads in every session. It acts as a persistent onboarding document for the AI, covering:
+
+- Stack versions and build commands
+- Module boundaries and the rules that govern each layer (no Spring in `domain`, no `@Autowired` in `application`, etc.)
+- Dependency management conventions (version catalog, how versions propagate across modules)
+- Coding conventions (reactive-first, constructor injection, records, error mapping)
+- Full package structure with annotations on each class
+
+Any convention that should survive across sessions — and that you would otherwise have to re-explain — belongs in `CLAUDE.md`.
+
+### `.context/countries-api.md` — Business Context
+
+`.context/countries-api.md` documents the external data source the application depends on. It covers:
+
+- The 23 fields available in the countries JSON API, with examples for each
+- Which fields the application currently uses (`cca3`, `borders`) and why
+- Dataset statistics (250 countries, 165 with land borders, 85 islands, country with most borders)
+- Routing constraints (why island nations return 404, why landlocked countries are fully routable)
+- A catalogue of potential future features mapped to the API fields that would enable them
+
+This file exists so neither the developer nor the AI needs to re-read the raw API to understand what data is available and what trade-offs were already considered.
+
+### `.claude/agents/feature-agent.md` — Feature Delivery Agent
+
+The feature agent is a specialised Claude sub-agent invoked with `/feature-agent` followed by a request. It enforces a fixed five-step delivery flow on every task:
+
+1. **Analyse & Clarify** — reads the relevant source files, identifies ambiguities, and asks questions before writing any code.
+2. **Implement** — applies the architectural rules from `CLAUDE.md`; places logic in the correct layer.
+3. **Unit Tests** — writes tests for every class touched: plain JUnit for `domain`, `StepVerifier` + lambda stubs for `application`, `@WebFluxTest` slices for `infra`.
+4. **Update Bruno** — keeps the `bruno/` API collection in sync with any new endpoints or changed status codes.
+5. **Commit** — stages only the touched files and writes a motivation-focused commit message.
+
+The agent references `CLAUDE.md` and `.context/countries-api.md` rather than duplicating their content, so there is a single source of truth for project rules and business context.
+
+### Bruno API Collection
+
+`bruno/` contains a [Bruno](https://www.usebruno.com/) API collection for manual and exploratory testing:
+
+```
+bruno/
+├── environments/local.bru          ← baseUrl = http://localhost:8081
+├── health/health-check.bru
+└── routing/
+    ├── happy-path/                 ← direct neighbour, multi-hop, same origin, lowercase input
+    └── error-cases/                ← unknown codes, island nations, no land route
+```
+
+To use it: open Bruno, select **Open Collection**, point it at the `bruno/` folder, and activate the `local` environment.
+
+---
+
 ## Project Structure
 
 ```
