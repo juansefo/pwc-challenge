@@ -1,0 +1,16 @@
+meta {
+  name: Unknown Destination (CZE → XXX)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/routing/CZE/XXX
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 400
+  res.body.status: eq 400
+}

@@ -1,0 +1,17 @@
+meta {
+  name: Direct Neighbour (CZE → AUT)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/routing/CZE/AUT
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.route[0]: eq CZE
+  res.body.route[1]: eq AUT
+}

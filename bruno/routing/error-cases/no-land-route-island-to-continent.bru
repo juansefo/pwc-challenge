@@ -1,0 +1,16 @@
+meta {
+  name: No Land Route - Island to Continent (AUS → CZE)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/routing/AUS/CZE
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+  res.body.status: eq 404
+}

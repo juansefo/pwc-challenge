@@ -1,0 +1,17 @@
+meta {
+  name: Long Route (PRT → UKR)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/routing/PRT/UKR
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.route[0]: eq PRT
+  res.body.route[-1]: eq UKR
+}

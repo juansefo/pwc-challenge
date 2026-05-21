@@ -33,5 +33,6 @@ build/
 application-local.properties
 application-local.yml
 
-# Claude Code session files
-.claude/
+# Claude Code session files — ignore transient state, keep shared agents
+.claude/settings.local.json
+.claude/projects/

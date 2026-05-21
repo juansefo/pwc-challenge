@@ -1,0 +1,16 @@
+meta {
+  name: No Land Route - Two Islands (AUS → JPN)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/routing/AUS/JPN
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+  res.body.status: eq 404
+}

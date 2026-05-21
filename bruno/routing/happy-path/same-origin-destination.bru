@@ -1,0 +1,16 @@
+meta {
+  name: Same Origin and Destination (DEU → DEU)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/routing/DEU/DEU
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.route[0]: eq DEU
+}
